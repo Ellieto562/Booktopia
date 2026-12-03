@@ -16,6 +16,11 @@ namespace Booktopia.Models.Entities
         [Required(ErrorMessage = "Genre is required.")]
         public string Genre { get; set; }
 
-        public List<BookReadingList> BookReadingLists { get; set; } = new List<BookReadingList>();
+        [Required]
+        public string UserId { get; set; } = string.Empty;
+
+        public IdentityUser User { get; set; } = null!;
+
+        public ICollection<BookReadingList> BookReadingLists { get; set; } = new List<BookReadingList>();
     }
 }

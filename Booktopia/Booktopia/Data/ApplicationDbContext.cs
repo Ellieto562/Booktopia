@@ -18,18 +18,42 @@ namespace Booktopia.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            base.OnModelCreating(modelBuilder);
+            base.OnModelCreating(builder);
 
+            builder.Entity<Book>(entity =>
+            {
+                entity.HasOne(b => b.User)
+                .WithMany()
+                .HasForeignKey(b => b.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
 
-            modelBuilder.Entity<BookReadingList>()
-               .HasOne(brl => brl.Book)
-               .WithMany(b => b.BookReadingLists)
-               .HasForeignKey(brl => brl.BookId);
+                entity.HasIndex(b => b.UserId);
+            });
 
-            modelBuilder.Entity<BookReadingList>()
-                .HasOne(brl => brl.ReadingList)
-                .WithMany(rl => rl.BookReadingLists)
-                .HasForeignKey(brl => brl.ReadingListId);
+            modelBuilder.Entity<BookReadingList>(entity=> 
+            {
+                entity.HasOne(rl => rl.User)
+                .WithMany()
+                .HasForeignKey(rl => rl.UserId)
+                .OnDelete(DeleteBehavevior.Restrict);
+
+                entity.HasIndex(rl=>rl.UserId);
+            });
+
+            modelBuilder.Entity<BookReadingList>(entity =>
+    {
+        entity.HasKey(brl => new { brl.BookId, brl.ReadingListId });
+
+        entity.HasOne(brl => brl.Book)
+              .WithMany(b => b.BookReadingLists)
+              .HasForeignKey(brl => brl.BookId)
+              .OnDelete(DeleteBehavior.Cascade);
+
+        entity.HasOne(brl => brl.ReadingList)
+              .WithMany(rl => rl.BookReadingLists)
+              .HasForeignKey(brl => brl.ReadingListId)
+              .OnDelete(DeleteBehavior.Cascade);
+    });
 
         }
     }

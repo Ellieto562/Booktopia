@@ -5,20 +5,16 @@ namespace Booktopia.Models.Entities
 {
     public class BookReadingList
     {
-        [Key]
-        public int Id { get; set; }
-
-        // 📌 Foreign Keys for Many-to-Many Relationship
         [Required]
         public int BookId { get; set; }
 
         [Required]
         public int ReadingListId { get; set; }
 
-        [ForeignKey("BookId")]
-        public Book Book { get; set; }
+        [ForeignKey(nameof(BookId))]
+        public Book Book { get; set; } = null!;
 
-        [ForeignKey("ReadingListId")]
-        public ReadingList ReadingList { get; set; }
+        [ForeignKey(nameof(ReadingListId))]
+        public ReadingList ReadingList { get; set; } = null!;
     }
 }

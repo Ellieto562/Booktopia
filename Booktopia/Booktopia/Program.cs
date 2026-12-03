@@ -2,7 +2,6 @@ using Booktopia.Data;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Booktopia.Models.Entities;
-using Microsoft.AspNet.Identity;
 
 namespace Booktopia
 {
@@ -44,6 +43,7 @@ namespace Booktopia
 
             app.UseRouting();
 
+            app.UseAuthentication();
             app.UseAuthorization();
 
             app.MapControllerRoute(
